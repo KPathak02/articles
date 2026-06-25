@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights — Ketaki Pathak</title>
+  <meta name="description" content="Articles on ESG, sustainability regulation, greenwashing, CSRD, and the green transition — by Ketaki Pathak, ESG & Sustainability Consultant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a18;
+      --ink-muted: #5c5c54;
+      --ink-faint: #9a9a90;
+      --paper: #f7f5f0;
+      --paper-warm: #efecea;
+      --accent: #3b6b1e;
+      --accent-light: #c9dea8;
+      --rule: #d8d5ce;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-bottom: 1.5px solid var(--ink);
+      padding: 0 clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0 1rem;
+      border-bottom: 0.5px solid var(--rule);
+    }
+
+    .back-link {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .masthead-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .masthead-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .publication-name {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .publication-name span {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--accent);
+      margin-top: 0.3rem;
+      letter-spacing: 0;
+    }
+
+    .author-badge {
+      text-align: right;
+    }
+
+    .author-badge p {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.3rem;
+    }
+
+    .author-badge a {
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--rule);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .author-badge a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .masthead-tagline {
+      padding: 1rem 0 1.5rem;
+      border-top: 0.5px solid var(--rule);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      display: flex;
+      gap: 2rem;
+    }
+
+    .masthead-tagline span::before { content: '◆  '; font-size: 0.55rem; vertical-align: 1px; color: var(--accent); }
+
+    /* ── MAIN LAYOUT ── */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    /* ── FEATURED ARTICLE ── */
+    .featured-section {
+      padding: 3rem 0 2rem;
+      border-bottom: 0.5px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--rule); }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0 2.5rem;
+      align-items: start;
+    }
+
+    .featured-divider { background: var(--rule); align-self: stretch; }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .article-date-small {
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+    }
+
+    .featured-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      line-height: 1.25;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    .featured-title a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+    .featured-title a:hover { color: var(--accent); }
+
+    .featured-body {
+      padding-top: 0.25rem;
+    }
+
+    .featured-deck {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--accent-light);
+      padding-bottom: 0.1rem;
+      transition: border-color 0.2s, gap 0.2s;
+    }
+    .read-link:hover { border-color: var(--accent); gap: 0.75rem; }
+
+    .featured-highlights {
+      border-left: 2px solid var(--accent-light);
+      padding-left: 1.25rem;
+    }
+
+    .featured-highlights p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.01em;
+    }
+
+    .featured-highlights p::before { content: '→  '; color: var(--accent); font-weight: 500; }
+
+    .featured-highlights .hl-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.9rem;
+    }
+    .featured-highlights .hl-label::before { content: none; }
+
+    /* ── ARTICLE GRID ── */
+    .articles-section { padding: 2.5rem 0 4rem; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2px;
+    }
+
+    .article-stub {
+      padding: 1.75rem 1.5rem;
+      border: 0.5px solid var(--rule);
+      background: var(--paper);
+      transition: background 0.2s;
+      position: relative;
+      cursor: pointer;
+    }
+    .article-stub:hover { background: var(--paper-warm); }
+
+    .stub-tag {
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .stub-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+
+    .stub-title a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .stub-title a::after { content: ''; position: absolute; inset: 0; }
+
+    .stub-excerpt {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+    }
+
+    .stub-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stub-date { font-size: 0.72rem; color: var(--ink-faint); }
+    .stub-read { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* placeholder card */
+    .article-stub.placeholder {
+      background: var(--paper-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 200px;
+      border-style: dashed;
+      cursor: default;
+    }
+    .article-stub.placeholder:hover { background: var(--paper-warm); }
+
+    .placeholder-icon { font-size: 1.5rem; margin-bottom: 0.5rem; opacity: 0.35; }
+    .placeholder-text { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1.5px solid var(--ink);
+      padding: 2rem clamp(1.5rem, 5vw, 5rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .masthead-main, .featured-section, .articles-section {
+      animation: fadeUp 0.55s ease both;
+    }
+    .featured-section { animation-delay: 0.1s; }
+    .articles-section { animation-delay: 0.2s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-divider { display: none; }
+      .featured-highlights { margin-top: 1.5rem; }
+      .masthead-main { grid-template-columns: 1fr; }
+      .author-badge { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <a href="https://kpathak02.github.io/kpportfolio/" class="back-link">← Portfolio</a>
+      <span class="masthead-date" id="today-date"></span>
+    </div>
+    <div class="container">
+      <div class="masthead-main">
+        <div>
+          <h1 class="publication-name">
+            Insights
+            <span>by Ketaki Pathak</span>
+          </h1>
+        </div>
+        <div class="author-badge">
+          <p>ESG & Sustainability Consultant</p>
+          <a href="https://kpathak02.github.io/kpportfolio/">kpathak02.github.io</a>
+        </div>
+      </div>
+      <div class="masthead-tagline">
+        <span>ESG & Reporting</span>
+        <span>Green Regulation</span>
+        <span>CSRD</span>
+        <span>B Corp</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FEATURED -->
+    <section class="featured-section">
+      <p class="section-label">Featured Article</p>
+      <div class="featured-card">
+        <div class="featured-left">
+          <div class="featured-meta">
+            <span class="tag">Green Regulation</span>
+            <span class="article-date-small">June 2026</span>
+          </div>
+          <h2 class="featured-title">
+            <a href="ecgt-article.html">The Clock Is Ticking: What the September 27, 2026 Greenwashing Deadline Means for Your Business</a>
+          </h2>
+        </div>
+        <div class="featured-divider"></div>
+        <div class="featured-body">
+          <p class="featured-deck">Italy's ECGT transposition is law. With enforcement starting September 27, 2026, companies making environmental claims have less than four months to get compliant — or face fines of up to €10 million.</p>
+          <div class="featured-highlights">
+            <p class="hl-label">In this article</p>
+            <p>What Italy's Legislative Decree No. 30/2026 actually requires</p>
+            <p>Which companies are at risk — including international businesses</p>
+            <p>Why the standalone Green Claims Directive withdrawal changes nothing</p>
+            <p>A practical compliance checklist before the deadline</p>
+          </div>
+          <br/>
+          <a href="ecgt-article.html" class="read-link">Read article →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL ARTICLES -->
+    <section class="articles-section">
+      <p class="section-label">All Articles</p>
+      <div class="articles-grid">
+
+        <div class="article-stub">
+          <p class="stub-tag">Green Regulation</p>
+          <h3 class="stub-title"><a href="ecgt-article.html">The Clock Is Ticking: What the September 27 Greenwashing Deadline Means for Your Business</a></h3>
+          <p class="stub-excerpt">Italy's ECGT is now law. With enforcement beginning September 27, 2026, here's what every company communicating sustainability must do now.</p>
+          <div class="stub-footer">
+            <span class="stub-date">June 2026</span>
+            <span class="stub-read">5 min read</span>
+          </div>
+        </div>
+
+        <div class="article-stub placeholder">
+          <div class="placeholder-icon">✦</div>
+          <p class="placeholder-text">Next article<br/>coming soon</p>
+        </div>
+
+        <div class="article-stub placeholder">
+          <div class="placeholder-icon">✦</div>
+          <p class="placeholder-text">More insights<br/>on the way</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-name">Ketaki Pathak</span>
+    <nav class="footer-links">
+      <a href="https://kpathak02.github.io/kpportfolio/">Portfolio</a>
+      <a href="https://www.linkedin.com/in/ketaki-pathak-524b73155" target="_blank">LinkedIn</a>
+      <a href="mailto:ketaki.pathak1996@gmail.com">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    const d = new Date();
+    document.getElementById('today-date').textContent =
+      d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+
+</body>
+</html>
